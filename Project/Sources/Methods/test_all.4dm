@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 // test_all — headless acceptance test for FMP_Health.
 //
 // Runs the app's own methods against a real data file (no windows, no GUI) and

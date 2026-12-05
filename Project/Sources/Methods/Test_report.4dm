@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 // Test_report — records one assertion of test_all and keeps the line for the
 // final stderr dump. Separate method because 4D project methods cannot declare
 // `local Function` (only classes and form methods can).

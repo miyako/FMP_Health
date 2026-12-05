@@ -12,7 +12,6 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-TOOL4D=${TOOL4D:-"/Applications/4D 21.2 LTS (100695)/tool4d.app/Contents/MacOS/tool4d"}
 SKILLS=.agents/skills
 status=0
 

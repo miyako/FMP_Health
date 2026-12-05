@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 rm -rf Project/Data
 docker_guard() { :; }
 cat > Project/Sources/Methods/_Seed_only.4dm <<'4DM'
+//%attributes = {"invisible":true}
 SeedData
 QUIT 4D
 4DM
