@@ -89,7 +89,8 @@ SUMMARY pass=21 fail=0
 `text` オブジェクトの `dataSource` は無視される、エンティティ属性 2 段の束縛は
 空欄になる、など）と、その回避策は [FINDINGS.md](FINDINGS.md) にまとめています。
 4D スキル（<https://github.com/miyako/skills>）への提案は
-[SKILLS-PR-PROPOSAL.md](SKILLS-PR-PROPOSAL.md) です。
+[SKILLS-PR-PROPOSAL.md](SKILLS-PR-PROPOSAL.md) にまとめ、
+[PR #196](https://github.com/miyako/skills/pull/196) として送信しました。
 
 ---
 
