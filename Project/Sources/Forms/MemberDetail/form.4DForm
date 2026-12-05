@@ -85,14 +85,16 @@
 				},
 				"inpName": {
 					"type": "input",
-					"left": 100,
+					"left": 104,
 					"top": 94,
-					"width": 236,
+					"width": 232,
 					"height": 28,
 					"dataSource": "Form.person.name",
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblGender": {
 					"type": "text",
@@ -124,7 +126,7 @@
 					"type": "radio",
 					"text": "女性",
 					"radioGroup": "gender",
-					"left": 492,
+					"left": 496,
 					"top": 96,
 					"width": 76,
 					"height": 24,
@@ -148,15 +150,17 @@
 				},
 				"inpHeight": {
 					"type": "input",
-					"left": 620,
+					"left": 624,
 					"top": 94,
-					"width": 80,
+					"width": 76,
 					"height": 28,
 					"dataSource": "Form.person.heightCm",
 					"dataSourceTypeHint": "number",
 					"numberFormat": "##0.0",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblHeightUnit": {
 					"type": "text",
@@ -181,7 +185,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"btnSaveMember": {
 					"type": "button",
@@ -240,7 +246,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestTempCap": {
 					"type": "text",
@@ -265,7 +273,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestWeightCap": {
 					"type": "text",
@@ -290,7 +300,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestFatCap": {
 					"type": "text",
@@ -315,7 +327,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestMuscleCap": {
 					"type": "text",
@@ -340,7 +354,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestBmiCap": {
 					"type": "text",
@@ -365,7 +381,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblLatestNote": {
 					"type": "input",
@@ -380,7 +398,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"graphCard": {
 					"type": "rectangle",
@@ -405,7 +425,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"chartCaption": {
 					"type": "input",
@@ -421,7 +443,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"chartPicture": {
 					"type": "input",
@@ -434,7 +458,8 @@
 					"pictureFormat": "proportionalCenter",
 					"enterable": false,
 					"borderStyle": "none",
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
 				},
 				"btnWeight": {
 					"type": "button",
@@ -453,7 +478,7 @@
 				"btnFat": {
 					"type": "button",
 					"text": "体脂肪率",
-					"left": 138,
+					"left": 142,
 					"top": 690,
 					"width": 90,
 					"height": 28,
@@ -467,7 +492,7 @@
 				"btnMuscle": {
 					"type": "button",
 					"text": "筋肉量",
-					"left": 236,
+					"left": 244,
 					"top": 690,
 					"width": 90,
 					"height": 28,
@@ -481,7 +506,7 @@
 				"btnBmi": {
 					"type": "button",
 					"text": "BMI",
-					"left": 334,
+					"left": 346,
 					"top": 690,
 					"width": 70,
 					"height": 28,
@@ -496,7 +521,7 @@
 					"type": "button",
 					"text": "月別",
 					"left": 40,
-					"top": 724,
+					"top": 732,
 					"width": 90,
 					"height": 28,
 					"fontSize": 12,
@@ -509,8 +534,8 @@
 				"btnYearly": {
 					"type": "button",
 					"text": "年別",
-					"left": 138,
-					"top": 724,
+					"left": 142,
+					"top": 732,
 					"width": 90,
 					"height": 28,
 					"fontSize": 12,
@@ -524,7 +549,7 @@
 					"type": "button",
 					"text": "◀",
 					"left": 300,
-					"top": 724,
+					"top": 732,
 					"width": 32,
 					"height": 28,
 					"fontSize": 12,
@@ -536,9 +561,9 @@
 				},
 				"yearLabel": {
 					"type": "input",
-					"left": 336,
-					"top": 728,
-					"width": 90,
+					"left": 340,
+					"top": 738,
+					"width": 82,
 					"height": 22,
 					"textAlign": "center",
 					"fontSize": 13,
@@ -548,13 +573,15 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"btnNextYear": {
 					"type": "button",
 					"text": "▶",
 					"left": 430,
-					"top": 724,
+					"top": 732,
 					"width": 32,
 					"height": 28,
 					"fontSize": 12,
@@ -604,7 +631,9 @@
 					"dataSourceTypeHint": "date",
 					"dateFormat": "systemShort",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblEdTemp": {
 					"type": "text",
@@ -626,7 +655,9 @@
 					"dataSourceTypeHint": "number",
 					"numberFormat": "##0.0",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblEdTempUnit": {
 					"type": "text",
@@ -658,7 +689,9 @@
 					"dataSourceTypeHint": "number",
 					"numberFormat": "##0.0",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblEdWeightUnit": {
 					"type": "text",
@@ -690,7 +723,9 @@
 					"dataSourceTypeHint": "number",
 					"numberFormat": "##0.0",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblEdFatUnit": {
 					"type": "text",
@@ -725,7 +760,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblEdBmi": {
 					"type": "text",
@@ -750,13 +787,15 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"lblEdNote": {
 					"type": "text",
 					"text": "メモ",
 					"left": 604,
-					"top": 426,
+					"top": 422,
 					"width": 60,
 					"height": 20,
 					"fontSize": 12,
@@ -773,7 +812,8 @@
 					"multiline": "yes",
 					"wordwrap": "normal",
 					"fontSize": 12,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
 				},
 				"btnRecordNew": {
 					"type": "button",
@@ -792,7 +832,7 @@
 				"btnRecordSave": {
 					"type": "button",
 					"text": "保存",
-					"left": 722,
+					"left": 726,
 					"top": 520,
 					"width": 110,
 					"height": 32,
@@ -806,7 +846,7 @@
 				"btnRecordDelete": {
 					"type": "button",
 					"text": "削除",
-					"left": 840,
+					"left": 848,
 					"top": 520,
 					"width": 116,
 					"height": 32,
@@ -840,7 +880,7 @@
 				"historyList": {
 					"type": "listbox",
 					"left": 596,
-					"top": 610,
+					"top": 613,
 					"width": 368,
 					"height": 146,
 					"listboxType": "collection",
@@ -930,7 +970,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				}
 			}
 		}

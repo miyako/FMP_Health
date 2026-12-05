@@ -76,7 +76,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"appVersion": {
 					"type": "input",
@@ -91,7 +93,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"card": {
 					"type": "rectangle",
@@ -117,7 +121,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"wordwrap": "normal"
+					"wordwrap": "normal",
+					"fill": "transparent"
 				},
 				"btnClose": {
 					"type": "button",

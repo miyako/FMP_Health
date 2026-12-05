@@ -63,7 +63,22 @@ Resources/
 
 ## 検証
 
-ヘッドレス（tool4d）で 21 項目のアサーションを実行できます。グラフは
+すべてのゲートをまとめて実行できます。
+
+```sh
+./dev/check.sh        # 言語検証・スキーマ・監査・レイアウト・受入テスト
+```
+
+```
+0 diagnostics       (tool4d-lsp-stdio validate, 全 .4dm)
+catalog ok          (catalog.4DCatalog の DTD 検証)
+ok About … ok Menu  (5 フォームのスキーマ検証)
+5 form(s) audited, 0 finding(s)   (form_audit.py)
+ok 5 フォーム        (form_layout_calc.py: フォーカスリングを含む可視矩形の重なりなし)
+SUMMARY pass=27 fail=0
+```
+
+受入テストはヘッドレス（tool4d）で実データに対して実行します。グラフは
 ピクチャではなく「データが揃っているか」を検証します（tool4d には GUI がなく
 SVG のラスタライズが行われないため）。
 
@@ -72,15 +87,11 @@ SVG のラスタライズが行われないため）。
 FRESH=1 ./dev/run4d.sh test_all  # データを作り直してから実行
 ```
 
-```
-SUMMARY pass=21 fail=0
-```
-
 フォームの見た目は 4D 本体（GUI）で撮影します。
 
 ```sh
 ./dev/seed_only.sh               # サンプルデータを作り直す
-./dev/capture.sh                 # 5 フォームを Documentation/images/ 以外の作業用に撮影
+./dev/capture.sh                 # 5 フォームを作業用ディレクトリに撮影
 ```
 
 ## 移植で分かったこと
@@ -115,7 +126,7 @@ are shifted so the sample's last day (2022-10-31) becomes today.
 Headless verification (tool4d):
 
 ```sh
-./dev/run4d.sh test_all   # SUMMARY pass=21 fail=0
+./dev/check.sh            # every gate, ends with SUMMARY pass=27 fail=0
 ```
 
 Field/script mapping: [Documentation/Port-mapping.md](Documentation/Port-mapping.md).

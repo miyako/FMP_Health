@@ -81,7 +81,9 @@
 					"dataSource": "Form.editTitle",
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"lblCompany": {
 					"type": "text",
@@ -102,7 +104,9 @@
 					"dataSource": "Form.editCompany",
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
-					"stroke": "#1A1A1A"
+					"stroke": "#1A1A1A",
+					"multiline": "no",
+					"fill": "#FFFFFF"
 				},
 				"logo": {
 					"type": "picture",
@@ -149,7 +153,8 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"wordwrap": "normal"
+					"wordwrap": "normal",
+					"fill": "transparent"
 				},
 				"statusLabel": {
 					"type": "input",
@@ -164,12 +169,14 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"btnSave": {
 					"type": "button",
 					"text": "保存",
-					"left": 384,
+					"left": 372,
 					"top": 394,
 					"width": 96,
 					"height": 32,
@@ -183,7 +190,7 @@
 				"btnClose": {
 					"type": "button",
 					"text": "閉じる",
-					"left": 480,
+					"left": 492,
 					"top": 394,
 					"width": 96,
 					"height": 32,

@@ -166,7 +166,31 @@ ds.Measurements.query("personID = :1"; $personID)
 **ID の小さい方**を返すため、テストで「今作ったレコード」を消したつもりが
 元のレコードを消していました。ID を控えて削除する形に修正しました。
 
-## 4. 検証の道具
+## 4. レイアウト（`form_layout_calc.py` の可視矩形）
+
+### 4.1 ボタンを 8px 間隔で並べると「重なっている」と判定される
+
+`form_layout_calc.py --form … --live` は**フォーカスリングを含む可視矩形**で
+重なりを判定します。入力欄とボタンは左右に約 5px 広がるため、宣言座標で
+8px 空けても可視矩形では 2px 重なります。撮影した画像では問題なく見えるので、
+画像を見るだけでは気づけません。
+
+- 実測: `btnSave [384..480]` / `btnClose [480..576]` → 可視 `[379..485]` /
+  `[475..581]` で 10px 重なり
+- 対処: 12px 以上の間隔にする（このプロジェクトでは MemberDetail の
+  ボタン列と Settings の 2 ボタンを 12〜20px に広げ、可視重なり 0 にした）
+
+### 4.2 入力欄は `multiline` と `fill` を明示する
+
+`form_audit.py` は 5 フォームで 61 件を指摘しました。内訳は
+`multiline` 未指定 28 件（既定の `automatic` は Return で改行して折り返す）と
+`fill` 未指定 33 件（未指定の入力欄は白で塗るので、色帯の上では白地に白文字）。
+`dev/make_readonly_inputs.py` で作った入力欄は両方とも未指定だったため、
+一括で `"multiline": "no"` と `"fill"`（ラベルは `transparent`、編集欄は `#FFFFFF`）
+を入れました。**撮影した画像では正しく見えていた**ので、監査ツールを回さなければ
+気づかない類の不備です。
+
+## 5. 検証の道具
 
 - `tool4d-lsp-stdio validate <files> --project <abs path>` が最速のフィードバック。
   `check-syntax` は不安定でした。これも pty が必要です。
@@ -176,8 +200,11 @@ ds.Measurements.query("personID = :1"; $personID)
   `screenshot_and_accept`）。`--headless` も tool4d も不可。
 - 撮影した PNG は Vision OCR（`output/ocr/ocr`）で文字列を確認しました。
   画像を目視できない状況でも、ラベルの欠落（=束縛が効いていない）を検出できます。
+- `4dform/scripts/form_audit.py`（オブジェクト単位の規則）と
+  `form_layout_calc.py --live`（可視矩形の重なり）を `./dev/check.sh` に組み込み、
+  言語検証・スキーマ検証・受入テストと同じゲートで回しています。
 
-## 5. 所要時間を食った順
+## 6. 所要時間を食った順
 
 1. tool4d の pty 問題（原因判明まで丸 1 日相当）
 2. フォームメソッドの `#DECLARE`（On Load が死んでいることに気づくまで）

@@ -67,7 +67,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"searchInput": {
 					"type": "input",
@@ -84,7 +86,8 @@
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/searchInput.4dm"
+					"method": "ObjectMethods/searchInput.4dm",
+					"fill": "#FFFFFF"
 				},
 				"btnNew": {
 					"type": "button",
@@ -255,7 +258,9 @@
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"multiline": "no",
+					"fill": "transparent"
 				},
 				"btnClose": {
 					"type": "button",

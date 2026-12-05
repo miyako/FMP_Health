@@ -102,6 +102,37 @@ Test_report($report; "history select"; (($form.selected.ID=$targetID) && (Value 
 $form.selectedItem:={ID: $form.list[0].ID}
 MemberDetail_select($form)
 
+// ---- validation and toggles ------------------------------------------------
+// the editor refuses a half-typed day and a zero weight instead of storing them
+var $probe : Object
+$probe:={}
+MemberDetail_init($probe; $person.ID)
+$probe.edit.measuredOn:=Null
+var $refused : Boolean
+$refused:=MemberDetail_save($probe)
+Test_report($report; "refuse empty day"; (($refused=False) && ($probe.status="測定日を入力してください")); $probe.status)
+$probe.edit.measuredOn:=Current date
+$probe.edit.weight:=0
+$refused:=MemberDetail_save($probe)
+Test_report($report; "refuse zero weight"; (($refused=False) && ($probe.status="体重を入力してください")); $probe.status)
+
+// the metric / mode switch updates the title without touching the record
+$probe.mode:="year"
+$probe.metric:="fat"
+MemberDetail_applyChart($probe)
+Test_report($report; "chart toggle"; (($probe.chartTitle#"") && ($probe.chartCaption="年ごとの平均")); $probe.chartTitle+" / "+$probe.chartCaption)
+
+// ---- member search ---------------------------------------------------------
+var $found : Object
+$found:={search: "板橋"}
+Members_applySearch($found)
+Test_report($report; "search hit"; (($found.rows.length=1) && ($found.rows[0].name="板橋 太郎")); "rows="+String($found.rows.length))
+
+var $missing : Object
+$missing:={search: "該当なし"}
+Members_applySearch($missing)
+Test_report($report; "search miss"; ($missing.rows.length=0); $missing.status)
+
 // ---- member + settings -----------------------------------------------------
 var $members : Object
 $members:={}
@@ -119,6 +150,12 @@ var $settingsSaved : Boolean
 $settingsSaved:=Settings_save($settingsForm)
 Test_report($report; "settings save"; $settingsSaved; $settingsForm.status)
 Test_report($report; "settings log"; (String($settingsForm.logText)#""); String(Length($settingsForm.logText))+" chars")
+
+// saving the same values again must not append a second log entry
+var $logBefore : Integer
+$logBefore:=Length($settingsForm.logText)
+$settingsSaved:=Settings_save($settingsForm)
+Test_report($report; "settings no-op save"; ($settingsSaved && (Length($settingsForm.logText)=$logBefore)); "same length")
 
 // ---- report ----------------------------------------------------------------
 var $line : Text
