@@ -117,7 +117,9 @@ End case
 
 - `LISTBOX SELECT ROW(*; "historyList"; 3; lk replace selection)` を実行しても
   `On Selection Change` は発火しない（オブジェクトメソッドのログが 1 行も出ない）
-- `POST CLICK` での代替も、GUI キャプチャの途中で失敗して確認できず
+- `POST CLICK` でボタンを押す代替も試したが、`GET WINDOW RECT` から算出した
+  正しい座標（ローカル／画面の両方、process 指定あり・なし）でも `On Clicked` は
+  発火しなかった。**UI の操作そのものは自動テストに載せられない**
 
 そこで `currentItemSource` を `Form.selectedItem` に変え、オブジェクトメソッドは
 `MemberDetail_select(Form)`（プロジェクトメソッド）を呼ぶだけにしました。
@@ -125,6 +127,11 @@ End case
 `{ID: $id}` を渡すだけでヘッドレスに単体テストできます（`test_all` の
 `history select`）。`currentItemSource` が実体を渡すのか複製を渡すのかに
 依存しない、という副次的な利点もあります。
+
+ボタンの遷移も同じ方針で、`On Clicked` を合成する代わりに**ボタンが呼ぶ
+`OpenWindow` をそのまま呼んで**ウィンドウが 3 枚（健康管理／会員一覧／
+会員 - 健康管理）開くこととタイトルを確認し、描画は `FORM SCREENSHOT` で
+確かめています。
 
 ### 2.6 配色は `colorScheme` で固定する
 
