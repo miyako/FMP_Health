@@ -1,0 +1,207 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "システム設定",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 600,
+					"height": 480,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 600,
+					"height": 64,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "システム設定",
+					"left": 28,
+					"top": 16,
+					"width": 400,
+					"height": 32,
+					"fontSize": 22,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"card": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 84,
+					"width": 552,
+					"height": 300,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"lblTitle": {
+					"type": "text",
+					"text": "システムタイトル",
+					"left": 44,
+					"top": 106,
+					"width": 120,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpTitle": {
+					"type": "input",
+					"left": 176,
+					"top": 100,
+					"width": 260,
+					"height": 28,
+					"dataSource": "Form.editTitle",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblCompany": {
+					"type": "text",
+					"text": "会社名",
+					"left": 44,
+					"top": 144,
+					"width": 120,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpCompany": {
+					"type": "input",
+					"left": 176,
+					"top": 138,
+					"width": 260,
+					"height": 28,
+					"dataSource": "Form.editCompany",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"logo": {
+					"type": "picture",
+					"left": 456,
+					"top": 92,
+					"width": 84,
+					"height": 84,
+					"picture": "/RESOURCES/Images/logo.svg",
+					"pictureFormat": "scaled"
+				},
+				"lblLogoNote": {
+					"type": "text",
+					"text": "ロゴ",
+					"left": 456,
+					"top": 180,
+					"width": 96,
+					"height": 18,
+					"textAlign": "center",
+					"fontSize": 11,
+					"stroke": "#90A4AE"
+				},
+				"lblLog": {
+					"type": "text",
+					"text": "更新ログ",
+					"left": 44,
+					"top": 190,
+					"width": 120,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"logText": {
+					"type": "input",
+					"left": 44,
+					"top": 214,
+					"width": 512,
+					"height": 150,
+					"fontSize": 11,
+					"stroke": "#3C4858",
+					"multiline": "yes",
+					"dataSource": "Form.logText",
+					"enterable": false,
+					"dataSourceTypeHint": "text",
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"wordwrap": "normal"
+				},
+				"statusLabel": {
+					"type": "input",
+					"left": 24,
+					"top": 400,
+					"width": 340,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C",
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 384,
+					"top": 394,
+					"width": 96,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSave.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 480,
+					"top": 394,
+					"width": 96,
+					"height": 32,
+					"fontSize": 13,
+					"action": "cancel",
+					"stroke": "#1A1A1A"
+				},
+				"footnote": {
+					"type": "text",
+					"text": "システムタイトルと会社名はランチャーと各画面のヘッダーに反映されます。",
+					"left": 24,
+					"top": 440,
+					"width": 552,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#90A4AE"
+				}
+			}
+		}
+	]
+}

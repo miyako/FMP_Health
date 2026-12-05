@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_Health" uuid="B0000000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Persons" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0010002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0010003000000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 名前</comment>
+			</field_extra>
+		</field>
+		<field name="gender" uuid="F0010004000000000000000000000000" type="10" limiting_length="20" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 性別 (男性/女性)</comment>
+			</field_extra>
+		</field>
+		<field name="heightCm" uuid="F0010005000000000000000000000000" type="6" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 身長cm</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Measurements" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0020002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="personID" uuid="F0020003000000000000000000000000" type="4" id="3">
+			<field_extra>
+				<comment format="text"><![CDATA[FK -> Persons.ID (FileMaker fkeyPerson)]]></comment>
+			</field_extra>
+		</field>
+		<field name="measuredOn" uuid="F0020004000000000000000000000000" type="8" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 測定日</comment>
+			</field_extra>
+		</field>
+		<field name="temperature" uuid="F0020005000000000000000000000000" type="6" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 体温</comment>
+			</field_extra>
+		</field>
+		<field name="weight" uuid="F0020006000000000000000000000000" type="6" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 体重</comment>
+			</field_extra>
+		</field>
+		<field name="bodyFat" uuid="F0020007000000000000000000000000" type="6" id="7">
+			<field_extra>
+				<comment format="text">FileMaker 体脂肪率</comment>
+			</field_extra>
+		</field>
+		<field name="note" uuid="F0020008000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">FileMaker メモ</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="Settings" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0030002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="systemTitle" uuid="F0030003000000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker システムタイトル</comment>
+			</field_extra>
+		</field>
+		<field name="companyName" uuid="F0030004000000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 会社名</comment>
+			</field_extra>
+		</field>
+		<field name="updateLog" uuid="F0030005000000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker cUpdateLog</comment>
+			</field_extra>
+		</field>
+		<field name="logo" uuid="F0030006000000000000000000000000" type="12" id="6" outside_blob="true">
+			<field_extra>
+				<comment format="text">FileMaker システムロゴ (container)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="person" name_1toN="measurements" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0020003000000000000000000000000" name="personID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Measurements"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Persons"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Persons"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Measurements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020003000000000000000000000000" type="3">
+		<field_ref uuid="F0020003000000000000000000000000" name="personID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Measurements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020004000000000000000000000000" type="3">
+		<field_ref uuid="F0020004000000000000000000000000" name="measuredOn">
+			<table_ref uuid="A0020000000000000000000000000000" name="Measurements"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Settings"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

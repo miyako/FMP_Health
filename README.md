@@ -1,0 +1,130 @@
+# FMP_Health — 健康管理（4D 移植版）
+
+Claris の FileMaker サンプルアプリ **0116「健康管理」**（作者：株式会社スプラッシュ）を
+**4D 21.2 LTS** のプロジェクトに移植した学習用サンプルです。
+
+![メニュー](Documentation/images/menu.png)
+
+| 会員一覧 | 会員 - 健康管理 |
+| --- | --- |
+| ![会員一覧](Documentation/images/members.png) | ![会員詳細](Documentation/images/memberdetail.png) |
+
+| システム設定 | About |
+| --- | --- |
+| ![システム設定](Documentation/images/settings.png) | ![About](Documentation/images/about.png) |
+
+- 原典: <https://content.claris.com/jpapps/0116>
+- 4D プロジェクト: `Project/FMP_Health.4DProject`（4D 21.2 LTS で作成、`compatibilityVersion: 2102`）
+- スクリーンショットは 4D 21.2 LTS（ビルド 100695）で実際にフォームを表示して撮影したものです
+
+> このプロジェクトは移植の学習用サンプルであり、株式会社スプラッシュ様および
+> Claris International Inc. による承認・保証を示すものではありません。
+
+## これは何か
+
+FileMaker の 4 テーブル構成（`person` / `log` / `systemDefault` / `gSystem`）と
+スクリプトによる画面遷移を、4D のデータクラス・ORDA・フォーム・プロジェクトメソッドで
+組み直したものです。機能はオリジナルに合わせています。
+
+- **会員&健康管理** … 会員の一覧（検索・新規・詳細）
+- **会員 - 健康管理** … 最新の記録、月別／年別グラフ、履歴、記録の追加・保存・削除
+- **システム設定** … システムタイトル／会社名の編集と更新ログ
+- **About** … クレジット
+
+グラフは FileMaker のチャートオブジェクトの代わりに、SVG を組み立てて
+`SVG EXPORT TO PICTURE` で描画しています（`ChartBuilder` クラス）。
+
+## 動かす
+
+1. 4D 21.2 LTS で `Project/FMP_Health.4DProject` を開きます。
+2. データファイルがない場合は 4D が作成します。初回起動時に
+   `Resources/sampleData.json`（会員 2 名・測定 671 件）が投入されます。
+3. スタートアップメソッド `Start` がメニュー画面を開きます。
+
+サンプルデータの日付は「元データの最終日（2022-10-31）＝ 本日」になるよう
+起動時に平行移動しています。グラフが常に直近 2 年分表示されるようにするためです。
+
+## 中身
+
+```
+Project/Sources/
+├── Classes/            ChartBuilder（SVG グラフ）, PersonsEntity, MeasurementsEntity, SettingsEntity
+├── DatabaseMethods/    On Startup, entity クラスの初期化
+├── Forms/              Menu / Members / MemberDetail / Settings / About
+├── Methods/            Start, SeedData, Members_*, MemberDetail_*, Settings_*, test_all
+└── Tables/             catalog.4DCatalog, 各 .4DM
+Resources/
+├── sampleData.json     投入用サンプルデータ
+└── Images/logo.svg     ロゴ（原典のコンテナ画像は復元できないため差し替え）
+```
+
+元の FileMaker フィールドと 4D の属性の対応、スクリプトとメソッドの対応は
+[Documentation/Port-mapping.md](Documentation/Port-mapping.md) にまとめています。
+
+## 検証
+
+ヘッドレス（tool4d）で 21 項目のアサーションを実行できます。グラフは
+ピクチャではなく「データが揃っているか」を検証します（tool4d には GUI がなく
+SVG のラスタライズが行われないため）。
+
+```sh
+./dev/run4d.sh test_all          # 既存データで実行
+FRESH=1 ./dev/run4d.sh test_all  # データを作り直してから実行
+```
+
+```
+SUMMARY pass=21 fail=0
+```
+
+フォームの見た目は 4D 本体（GUI）で撮影します。
+
+```sh
+./dev/seed_only.sh               # サンプルデータを作り直す
+./dev/capture.sh                 # 5 フォームを Documentation/images/ 以外の作業用に撮影
+```
+
+## 移植で分かったこと
+
+4D 21.2 LTS で実際に踏んだ落とし穴（フォームメソッドが引数を受け取らない、
+`text` オブジェクトの `dataSource` は無視される、エンティティ属性 2 段の束縛は
+空欄になる、など）と、その回避策は [FINDINGS.md](FINDINGS.md) にまとめています。
+4D スキル（<https://github.com/miyako/skills>）への提案は
+[SKILLS-PR-PROPOSAL.md](SKILLS-PR-PROPOSAL.md) です。
+
+---
+
+# FMP_Health — 健康管理 (4D port)
+
+A study port of Claris's FileMaker sample app **0116 "健康管理" (health management)**,
+written by **株式会社スプラッシュ**, to a **4D 21.2 LTS** project.
+
+- Original: <https://content.claris.com/jpapps/0116>
+- Project file: `Project/FMP_Health.4DProject`
+- Screenshots were captured from the running forms with 4D 21.2 LTS (build 100695)
+
+The FileMaker solution's four tables (`person`, `log`, `systemDefault`, `gSystem`),
+its layouts and its navigation scripts are rebuilt with 4D data classes, ORDA,
+forms and project methods. The FileMaker chart object is replaced by an SVG
+renderer (`ChartBuilder`), because 4D has no built-in chart object.
+
+Run it by opening `Project/FMP_Health.4DProject` in 4D 21.2 LTS. On first launch
+`Resources/sampleData.json` (2 members, 671 measurements) is imported and the dates
+are shifted so the sample's last day (2022-10-31) becomes today.
+
+Headless verification (tool4d):
+
+```sh
+./dev/run4d.sh test_all   # SUMMARY pass=21 fail=0
+```
+
+Field/script mapping: [Documentation/Port-mapping.md](Documentation/Port-mapping.md).
+Pitfalls found while porting: [FINDINGS.md](FINDINGS.md).
+
+> This is a study port. It implies no endorsement by 株式会社スプラッシュ or
+> Claris International Inc.
+
+## License
+
+The 4D project in this repository is provided as a study sample. The original
+FileMaker application remains the property of its author; the `.fmp12` source is
+not redistributed here.

@@ -1,0 +1,149 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "健康管理",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 460,
+					"height": 620,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 460,
+					"height": 200,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"logo": {
+					"type": "picture",
+					"left": 200,
+					"top": 32,
+					"width": 60,
+					"height": 60,
+					"picture": "/RESOURCES/Images/logo.svg",
+					"pictureFormat": "scaled"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "健康管理",
+					"left": 0,
+					"top": 106,
+					"width": 460,
+					"height": 40,
+					"textAlign": "center",
+					"fontSize": 26,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"companyLabel": {
+					"type": "input",
+					"left": 0,
+					"top": 152,
+					"width": 460,
+					"height": 22,
+					"textAlign": "center",
+					"fontSize": 13,
+					"stroke": "#D6DFFF",
+					"dataSource": "Form.companyName",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnMembers": {
+					"type": "button",
+					"text": "会員&健康管理",
+					"left": 70,
+					"top": 244,
+					"width": 320,
+					"height": 48,
+					"fontSize": 15,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnMembers.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnSettings": {
+					"type": "button",
+					"text": "システム設定",
+					"left": 70,
+					"top": 304,
+					"width": 320,
+					"height": 48,
+					"fontSize": 15,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSettings.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnAbout": {
+					"type": "button",
+					"text": "About",
+					"left": 70,
+					"top": 364,
+					"width": 320,
+					"height": 48,
+					"fontSize": 15,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnAbout.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"hintLabel": {
+					"type": "text",
+					"text": "体温・体重・体脂肪率を記録し、月別・年別のグラフで推移を確認できます。",
+					"left": 40,
+					"top": 440,
+					"width": 380,
+					"height": 44,
+					"textAlign": "center",
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"versionLabel": {
+					"type": "text",
+					"text": "4D 21.2 port of Claris FileMaker sample app 0116「健康管理」",
+					"left": 0,
+					"top": 584,
+					"width": 460,
+					"height": 20,
+					"textAlign": "center",
+					"fontSize": 11,
+					"stroke": "#90A4AE"
+				}
+			}
+		}
+	]
+}

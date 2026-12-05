@@ -1,0 +1,274 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "会員一覧",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 900,
+					"height": 600,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 900,
+					"height": 72,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "会員一覧",
+					"left": 28,
+					"top": 18,
+					"width": 320,
+					"height": 34,
+					"fontSize": 22,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"companyLabel": {
+					"type": "input",
+					"left": 560,
+					"top": 26,
+					"width": 312,
+					"height": 20,
+					"textAlign": "right",
+					"fontSize": 12,
+					"stroke": "#D6DFFF",
+					"dataSource": "Form.companyName",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"searchInput": {
+					"type": "input",
+					"left": 24,
+					"top": 92,
+					"width": 260,
+					"height": 32,
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"multiline": "no",
+					"fontSize": 13,
+					"placeholder": "名前で検索",
+					"stroke": "#1A1A1A",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/searchInput.4dm"
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規会員",
+					"left": 620,
+					"top": 92,
+					"width": 120,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnNew.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnOpen": {
+					"type": "button",
+					"text": "詳細を開く",
+					"left": 756,
+					"top": 92,
+					"width": 120,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnOpen.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"memberList": {
+					"type": "listbox",
+					"left": 24,
+					"top": 140,
+					"width": 852,
+					"height": 380,
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"currentItemSource": "Form.selected",
+					"resizingMode": "legacy",
+					"rowHeight": "32px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"events": [
+						"onDoubleClick"
+					],
+					"method": "ObjectMethods/memberList.4dm",
+					"columns": [
+						{
+							"name": "colName",
+							"dataSource": "This.name",
+							"width": 160,
+							"minWidth": 110,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrName",
+								"text": "名前"
+							}
+						},
+						{
+							"name": "colGender",
+							"dataSource": "This.gender",
+							"width": 64,
+							"minWidth": 52,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrGender",
+								"text": "性別"
+							}
+						},
+						{
+							"name": "colHeight",
+							"dataSource": "This.height",
+							"width": 80,
+							"minWidth": 64,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrHeight",
+								"text": "身長cm"
+							}
+						},
+						{
+							"name": "colLatest",
+							"dataSource": "This.latestDate",
+							"width": 130,
+							"minWidth": 110,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrLatest",
+								"text": "最新測定日"
+							}
+						},
+						{
+							"name": "colTemp",
+							"dataSource": "This.temperature",
+							"width": 80,
+							"minWidth": 64,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrTemp",
+								"text": "体温"
+							}
+						},
+						{
+							"name": "colWeight",
+							"dataSource": "This.weight",
+							"width": 80,
+							"minWidth": 64,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrWeight",
+								"text": "体重"
+							}
+						},
+						{
+							"name": "colFat",
+							"dataSource": "This.bodyFat",
+							"width": 90,
+							"minWidth": 74,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrFat",
+								"text": "体脂肪率"
+							}
+						},
+						{
+							"name": "colMuscle",
+							"dataSource": "This.muscleMass",
+							"width": 80,
+							"minWidth": 64,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrMuscle",
+								"text": "筋肉量"
+							}
+						},
+						{
+							"name": "colBmi",
+							"dataSource": "This.bmi",
+							"width": 60,
+							"minWidth": 52,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrBmi",
+								"text": "BMI"
+							}
+						}
+					]
+				},
+				"statusLabel": {
+					"type": "input",
+					"left": 24,
+					"top": 534,
+					"width": 600,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C",
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 780,
+					"top": 530,
+					"width": 96,
+					"height": 32,
+					"fontSize": 13,
+					"action": "cancel",
+					"stroke": "#1A1A1A"
+				}
+			}
+		}
+	]
+}

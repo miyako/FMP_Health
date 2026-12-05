@@ -1,0 +1,938 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "会員 - 健康管理",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1000,
+					"height": 800,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1000,
+					"height": 64,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "会員 - 健康管理",
+					"left": 28,
+					"top": 16,
+					"width": 420,
+					"height": 32,
+					"fontSize": 22,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 892,
+					"top": 16,
+					"width": 88,
+					"height": 32,
+					"fontSize": 13,
+					"action": "cancel",
+					"stroke": "#FFFFFF"
+				},
+				"memberCard": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 80,
+					"width": 952,
+					"height": 84,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"lblName": {
+					"type": "text",
+					"text": "名前",
+					"left": 44,
+					"top": 98,
+					"width": 52,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpName": {
+					"type": "input",
+					"left": 100,
+					"top": 94,
+					"width": 236,
+					"height": 28,
+					"dataSource": "Form.person.name",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblGender": {
+					"type": "text",
+					"text": "性別",
+					"left": 360,
+					"top": 98,
+					"width": 40,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"radioMale": {
+					"type": "radio",
+					"text": "男性",
+					"radioGroup": "gender",
+					"left": 408,
+					"top": 96,
+					"width": 76,
+					"height": 24,
+					"dataSource": "Form.genderIsMale",
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/radioMale.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"radioFemale": {
+					"type": "radio",
+					"text": "女性",
+					"radioGroup": "gender",
+					"left": 492,
+					"top": 96,
+					"width": 76,
+					"height": 24,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/radioFemale.4dm",
+					"stroke": "#1A1A1A",
+					"dataSource": "Form.genderIsFemale"
+				},
+				"lblHeight": {
+					"type": "text",
+					"text": "身長",
+					"left": 584,
+					"top": 98,
+					"width": 32,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpHeight": {
+					"type": "input",
+					"left": 620,
+					"top": 94,
+					"width": 80,
+					"height": 28,
+					"dataSource": "Form.person.heightCm",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "##0.0",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblHeightUnit": {
+					"type": "text",
+					"text": "cm",
+					"left": 706,
+					"top": 98,
+					"width": 26,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"memberSub": {
+					"type": "input",
+					"left": 44,
+					"top": 132,
+					"width": 420,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#90A4AE",
+					"dataSource": "Form.memberSub",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnSaveMember": {
+					"type": "button",
+					"text": "会員情報を保存",
+					"left": 800,
+					"top": 100,
+					"width": 152,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSaveMember.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"latestCard": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 184,
+					"width": 540,
+					"height": 148,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"lblLatestHeader": {
+					"type": "text",
+					"text": "最新の記録",
+					"left": 44,
+					"top": 194,
+					"width": 200,
+					"height": 22,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#3C4858"
+				},
+				"lblLatestDateCap": {
+					"type": "text",
+					"text": "測定日",
+					"left": 44,
+					"top": 222,
+					"width": 80,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestDateVal": {
+					"type": "input",
+					"left": 132,
+					"top": 222,
+					"width": 150,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.date",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestTempCap": {
+					"type": "text",
+					"text": "体温",
+					"left": 44,
+					"top": 248,
+					"width": 80,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestTempVal": {
+					"type": "input",
+					"left": 132,
+					"top": 248,
+					"width": 150,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.temperature",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestWeightCap": {
+					"type": "text",
+					"text": "体重",
+					"left": 44,
+					"top": 274,
+					"width": 80,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestWeightVal": {
+					"type": "input",
+					"left": 132,
+					"top": 274,
+					"width": 150,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.weight",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestFatCap": {
+					"type": "text",
+					"text": "体脂肪率",
+					"left": 298,
+					"top": 222,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestFatVal": {
+					"type": "input",
+					"left": 380,
+					"top": 222,
+					"width": 160,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.bodyFat",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestMuscleCap": {
+					"type": "text",
+					"text": "筋肉量",
+					"left": 298,
+					"top": 248,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestMuscleVal": {
+					"type": "input",
+					"left": 380,
+					"top": 248,
+					"width": 160,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.muscleMass",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestBmiCap": {
+					"type": "text",
+					"text": "BMI",
+					"left": 298,
+					"top": 274,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblLatestBmiVal": {
+					"type": "input",
+					"left": 380,
+					"top": 274,
+					"width": 160,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.latest.bmi",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblLatestNote": {
+					"type": "input",
+					"left": 44,
+					"top": 302,
+					"width": 496,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#90A4AE",
+					"dataSource": "Form.latest.note",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"graphCard": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 344,
+					"width": 540,
+					"height": 424,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"chartTitle": {
+					"type": "input",
+					"left": 44,
+					"top": 356,
+					"width": 300,
+					"height": 22,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#3C4858",
+					"dataSource": "Form.chartTitle",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"chartCaption": {
+					"type": "input",
+					"left": 344,
+					"top": 358,
+					"width": 200,
+					"height": 20,
+					"textAlign": "right",
+					"fontSize": 11,
+					"stroke": "#90A4AE",
+					"dataSource": "Form.chartCaption",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"chartPicture": {
+					"type": "input",
+					"left": 40,
+					"top": 396,
+					"width": 508,
+					"height": 262,
+					"dataSource": "Form.chartPicture",
+					"dataSourceTypeHint": "picture",
+					"pictureFormat": "proportionalCenter",
+					"enterable": false,
+					"borderStyle": "none",
+					"stroke": "#1A1A1A"
+				},
+				"btnWeight": {
+					"type": "button",
+					"text": "体重",
+					"left": 40,
+					"top": 690,
+					"width": 90,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnWeight.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnFat": {
+					"type": "button",
+					"text": "体脂肪率",
+					"left": 138,
+					"top": 690,
+					"width": 90,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnFat.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnMuscle": {
+					"type": "button",
+					"text": "筋肉量",
+					"left": 236,
+					"top": 690,
+					"width": 90,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnMuscle.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnBmi": {
+					"type": "button",
+					"text": "BMI",
+					"left": 334,
+					"top": 690,
+					"width": 70,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnBmi.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnMonthly": {
+					"type": "button",
+					"text": "月別",
+					"left": 40,
+					"top": 724,
+					"width": 90,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnMonthly.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnYearly": {
+					"type": "button",
+					"text": "年別",
+					"left": 138,
+					"top": 724,
+					"width": 90,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnYearly.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnPrevYear": {
+					"type": "button",
+					"text": "◀",
+					"left": 300,
+					"top": 724,
+					"width": 32,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnPrevYear.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"yearLabel": {
+					"type": "input",
+					"left": 336,
+					"top": 728,
+					"width": 90,
+					"height": 22,
+					"textAlign": "center",
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.yearLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnNextYear": {
+					"type": "button",
+					"text": "▶",
+					"left": 430,
+					"top": 724,
+					"width": 32,
+					"height": 28,
+					"fontSize": 12,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnNextYear.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"editorCard": {
+					"type": "rectangle",
+					"left": 584,
+					"top": 184,
+					"width": 392,
+					"height": 380,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"lblEditorHeader": {
+					"type": "text",
+					"text": "記録編集",
+					"left": 604,
+					"top": 194,
+					"width": 200,
+					"height": 22,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#3C4858"
+				},
+				"lblEdDate": {
+					"type": "text",
+					"text": "測定日",
+					"left": 604,
+					"top": 226,
+					"width": 60,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpEdDate": {
+					"type": "input",
+					"left": 700,
+					"top": 222,
+					"width": 180,
+					"height": 26,
+					"dataSource": "Form.edit.measuredOn",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblEdTemp": {
+					"type": "text",
+					"text": "体温",
+					"left": 604,
+					"top": 262,
+					"width": 60,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpEdTemp": {
+					"type": "input",
+					"left": 700,
+					"top": 258,
+					"width": 100,
+					"height": 26,
+					"dataSource": "Form.edit.temperature",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "##0.0",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblEdTempUnit": {
+					"type": "text",
+					"text": "℃",
+					"left": 808,
+					"top": 262,
+					"width": 24,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblEdWeight": {
+					"type": "text",
+					"text": "体重",
+					"left": 604,
+					"top": 298,
+					"width": 60,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpEdWeight": {
+					"type": "input",
+					"left": 700,
+					"top": 294,
+					"width": 100,
+					"height": 26,
+					"dataSource": "Form.edit.weight",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "##0.0",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblEdWeightUnit": {
+					"type": "text",
+					"text": "kg",
+					"left": 808,
+					"top": 298,
+					"width": 24,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblEdFat": {
+					"type": "text",
+					"text": "体脂肪率",
+					"left": 604,
+					"top": 334,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpEdFat": {
+					"type": "input",
+					"left": 700,
+					"top": 330,
+					"width": 100,
+					"height": 26,
+					"dataSource": "Form.edit.bodyFat",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "##0.0",
+					"fontSize": 13,
+					"stroke": "#1A1A1A"
+				},
+				"lblEdFatUnit": {
+					"type": "text",
+					"text": "%",
+					"left": 808,
+					"top": 334,
+					"width": 24,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblEdMuscle": {
+					"type": "text",
+					"text": "筋肉量",
+					"left": 604,
+					"top": 370,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblEdMuscleVal": {
+					"type": "input",
+					"left": 700,
+					"top": 370,
+					"width": 140,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.selectedMuscle",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblEdBmi": {
+					"type": "text",
+					"text": "BMI",
+					"left": 604,
+					"top": 398,
+					"width": 72,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"lblEdBmiVal": {
+					"type": "input",
+					"left": 700,
+					"top": 398,
+					"width": 140,
+					"height": 20,
+					"fontSize": 13,
+					"stroke": "#1F2933",
+					"dataSource": "Form.selectedBmi",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"lblEdNote": {
+					"type": "text",
+					"text": "メモ",
+					"left": 604,
+					"top": 426,
+					"width": 60,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C"
+				},
+				"inpEdNote": {
+					"type": "input",
+					"left": 604,
+					"top": 448,
+					"width": 352,
+					"height": 62,
+					"dataSource": "Form.edit.note",
+					"dataSourceTypeHint": "text",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"fontSize": 12,
+					"stroke": "#1A1A1A"
+				},
+				"btnRecordNew": {
+					"type": "button",
+					"text": "新規記録",
+					"left": 604,
+					"top": 520,
+					"width": 110,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnRecordNew.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnRecordSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 722,
+					"top": 520,
+					"width": 110,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnRecordSave.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"btnRecordDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 840,
+					"top": 520,
+					"width": 116,
+					"height": 32,
+					"fontSize": 13,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnRecordDelete.4dm",
+					"stroke": "#1A1A1A"
+				},
+				"historyCard": {
+					"type": "rectangle",
+					"left": 584,
+					"top": 576,
+					"width": 392,
+					"height": 192,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"lblHistoryHeader": {
+					"type": "text",
+					"text": "履歴（新しい順）",
+					"left": 604,
+					"top": 586,
+					"width": 260,
+					"height": 20,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#3C4858"
+				},
+				"historyList": {
+					"type": "listbox",
+					"left": 596,
+					"top": 610,
+					"width": 368,
+					"height": 146,
+					"listboxType": "collection",
+					"dataSource": "Form.list",
+					"currentItemSource": "Form.selectedItem",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"fontSize": 12,
+					"verticalAlign": "middle",
+					"events": [
+						"onSelectionChange"
+					],
+					"method": "ObjectMethods/historyList.4dm",
+					"columns": [
+						{
+							"name": "colDate",
+							"dataSource": "This.dayLabel",
+							"width": 92,
+							"minWidth": 76,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrDate",
+								"text": "測定日"
+							}
+						},
+						{
+							"name": "colTemp",
+							"dataSource": "This.temperature",
+							"width": 64,
+							"minWidth": 52,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrTemp",
+								"text": "体温"
+							}
+						},
+						{
+							"name": "colWeight",
+							"dataSource": "This.weight",
+							"width": 64,
+							"minWidth": 52,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrWeight",
+								"text": "体重"
+							}
+						},
+						{
+							"name": "colFat",
+							"dataSource": "This.bodyFat",
+							"width": 72,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrFat",
+								"text": "体脂肪率"
+							}
+						},
+						{
+							"name": "colBmi",
+							"dataSource": "This.bmi",
+							"width": 56,
+							"minWidth": 48,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrBmi",
+								"text": "BMI"
+							}
+						}
+					]
+				},
+				"statusLabel": {
+					"type": "input",
+					"left": 24,
+					"top": 776,
+					"width": 952,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#6B7A8C",
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

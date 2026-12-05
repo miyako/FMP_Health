@@ -1,0 +1,1 @@
+MemberDetail_delete(Form)
