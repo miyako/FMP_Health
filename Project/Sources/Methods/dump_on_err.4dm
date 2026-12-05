@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 // Error handler used by the test harness: reports the first error on stderr.
 var $first : Object
 ON ERR CALL(""; ek local)
