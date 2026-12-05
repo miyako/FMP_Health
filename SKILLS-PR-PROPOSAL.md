@@ -11,6 +11,8 @@ macOS 27.2.1（26B8132）/ Apple M5 Pro での実測です。
 | `4dform/references/objects/input.md` | エンティティ属性 2 段の束縛は空欄になる（＋回避パターン） |
 | `4dform/references/objects/listbox.md` | `LISTBOX SELECT ROW` は `On Selection Change` を発火しない（＋テスト可能な形） |
 | `4dlang/references/pitfalls.md` | 文字列リテラルにバックスラッシュエスケープはない（`Char(13)`） |
+| `4dform/references/layout.md` | フォーカスリングはエディタに出ないので `--live` で測る（ボタンの宣言間隔は 10px / 余裕を見るなら 12px 以上） |
+| `4dcli/SKILL.md` | `POST CLICK` はフォーム部品に届かない（`GET WINDOW RECT` 由来の座標・画面座標・process 指定でも再現） |
 
 テスト用のプロジェクト: <https://github.com/miyako/FMP_Health>
 
