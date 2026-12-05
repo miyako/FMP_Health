@@ -36,10 +36,20 @@ FileMaker の 4 テーブル構成（`person` / `log` / `systemDefault` / `gSyst
 
 ## 動かす
 
+```sh
+git clone --recursive https://github.com/miyako/FMP_Health.git
+```
+
 1. 4D 21.2 LTS で `Project/FMP_Health.4DProject` を開きます。
 2. データファイルがない場合は 4D が作成します。初回起動時に
    `Resources/sampleData.json`（会員 2 名・測定 671 件）が投入されます。
 3. スタートアップメソッド `Start` がメニュー画面を開きます。
+
+クローン直後（データファイルなし）でも、コマンドラインからそのまま検証できます。
+
+```sh
+./dev/run4d.sh test_all    # データを作り、投入し、27 項目を検証して終了
+```
 
 サンプルデータの日付は「元データの最終日（2022-10-31）＝ 本日」になるよう
 起動時に平行移動しています。グラフが常に直近 2 年分表示されるようにするためです。
@@ -48,14 +58,21 @@ FileMaker の 4 テーブル構成（`person` / `log` / `systemDefault` / `gSyst
 
 ```
 Project/Sources/
-├── Classes/            ChartBuilder（SVG グラフ）, PersonsEntity, MeasurementsEntity, SettingsEntity
-├── DatabaseMethods/    On Startup, entity クラスの初期化
-├── Forms/              Menu / Members / MemberDetail / Settings / About
-├── Methods/            Start, SeedData, Members_*, MemberDetail_*, Settings_*, test_all
-└── Tables/             catalog.4DCatalog, 各 .4DM
+├── catalog.4DCatalog    3 テーブル（Persons / Measurements / Settings）とリレーション
+├── Classes/             ChartBuilder（SVG グラフ）, PersonsEntity, MeasurementsEntity
+├── DatabaseMethods/     onStartup
+├── Forms/               Menu / Members / MemberDetail / Settings / About
+├── Methods/             Start, SeedData, Members_*, MemberDetail_*, Settings_*, test_all
+├── menus.json           メニューバー
+└── folders.json         エクスプローラのフォルダ構成
 Resources/
-├── sampleData.json     投入用サンプルデータ
-└── Images/logo.svg     ロゴ（原典のコンテナ画像は復元できないため差し替え）
+├── sampleData.json      投入用サンプルデータ
+└── Images/logo.svg      ロゴ（原典のコンテナ画像は復元できないため差し替え）
+dev/
+├── run4d.sh             tool4d 実行ラッパ（pty とプロセス後始末）
+├── check.sh             全ゲート（言語・スキーマ・監査・レイアウト・受入テスト）
+├── seed_only.sh         サンプルデータだけを作り直す
+└── capture.sh           4D 本体で 5 フォームを撮影
 ```
 
 元の FileMaker フィールドと 4D の属性の対応、スクリプトとメソッドの対応は
@@ -68,6 +85,10 @@ Resources/
 ```sh
 ./dev/check.sh        # 言語検証・スキーマ・監査・レイアウト・受入テスト
 ```
+
+`./tools/` は `.gitignore` 対象（4D の CLI ツール群）です。素のクローンでは
+言語検証とスキーマ検証が `SKIP` になり、残りのゲートはそのまま動きます。
+ツールは 4D スキルの `4dtools` で導入できます。
 
 ```
 0 diagnostics       (tool4d-lsp-stdio validate, 全 .4dm)
