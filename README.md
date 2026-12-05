@@ -13,6 +13,10 @@ Claris の FileMaker サンプルアプリ **0116「健康管理」**（作者�
 | --- | --- |
 | ![システム設定](Documentation/images/settings.png) | ![About](Documentation/images/about.png) |
 
+登録した直後の会員（記録 0 件）でも、要約カード・グラフ・履歴が空の状態で描画されます。
+
+![記録のない会員](Documentation/images/memberdetail_empty.png)
+
 - 原典: <https://content.claris.com/jpapps/0116>
 - 4D プロジェクト: `Project/FMP_Health.4DProject`（4D 21.2 LTS で作成、`compatibilityVersion: 2102`）
 - スクリーンショットは 4D 21.2 LTS（ビルド 100695）で実際にフォームを表示して撮影したものです

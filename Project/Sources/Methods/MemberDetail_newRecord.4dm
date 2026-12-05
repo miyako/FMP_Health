@@ -6,6 +6,11 @@
 
 #DECLARE($form : Object)
 
+If ($form.isNew=True)
+	$form.status:="先に会員情報を保存してください"
+	return 
+End if 
+
 var $record : cs.MeasurementsEntity
 $record:=ds.Measurements.new()
 $record.person:=$form.person

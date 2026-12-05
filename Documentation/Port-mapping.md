@@ -68,8 +68,8 @@ FileMaker のポータル（履歴）はコレクション型リストボック�
 | 会員一覧へ移動 | `Menu` のボタン → `OpenWindow("Members"; "会員一覧"; {}; False)` |
 | 会員詳細へ移動 | `Members` の「詳細を開く」→ `OpenWindow("MemberDetail"; …; {personID}; True)` |
 | 会員一覧の絞り込み | `Members_applySearch` / `Members_reload` |
-| 新規会員 | `Members` の「新規会員」→ `Persons` を 1 件保存してから詳細画面を開く |
-| 会員情報の保存 | `MemberDetail_save`（氏名・性別・身長） |
+| 新規会員 | `Members` の「新規会員」→ 未保存の `Persons` エンティティで詳細画面を開き、「会員情報を保存」で確定（閉じればレコードは残らない） |
+| 会員情報の保存 | `MemberDetail_savePerson`（氏名・性別・身長） |
 | 記録の新規作成 | `MemberDetail_newRecord`（当日・最新値でプリフィル） |
 | 記録の保存 | `MemberDetail_save`（`Form.edit` を検証してから 1 レコードに書き戻す） |
 | 記録の削除 | `MemberDetail_delete` |

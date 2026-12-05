@@ -122,6 +122,39 @@ $probe.metric:="fat"
 MemberDetail_applyChart($probe)
 Test_report($report; "chart toggle"; (($probe.chartTitle#"") && ($probe.chartCaption="年ごとの平均")); $probe.chartTitle+" / "+$probe.chartCaption)
 
+// ---- adding a member -------------------------------------------------------
+// 新規会員 opens the editor on an unsaved entity: nothing is written until 会員
+// 情報を保存, so closing the window cancels the add.
+var $draft : Object
+$draft:={person: ds.Persons.new(); isNew: True}
+$draft.person.name:=""
+$draft.person.gender:="女性"
+$draft.person.heightCm:=162
+MemberDetail_init($draft; 0)
+Test_report($report; "new member starts empty"; (($draft.isNew=True) && ($draft.list.length=0) && ($draft.status="会員情報を入力して保存してください")); $draft.status)
+MemberDetail_newRecord($draft)
+Test_report($report; "new member refuses a reading"; (($draft.status="先に会員情報を保存してください") && ($draft.list.length=0)); $draft.status)
+
+var $draftID : Integer
+$draftID:=$draft.person.ID
+$draft.person.name:="試験 花子"
+var $savedPerson : Boolean
+$savedPerson:=MemberDetail_savePerson($draft)
+Test_report($report; "save new member"; (($savedPerson) && ($draft.isNew=False) && (ds.Persons.get($draftID)#Null)); $draft.status)
+
+// cancelling instead of saving must leave nothing behind
+var $cancel : Object
+$cancel:={person: ds.Persons.new(); isNew: True}
+$cancel.person.name:="破棄 太郎"
+var $cancelID : Integer
+$cancelID:=$cancel.person.ID
+Test_report($report; "cancel writes nothing"; (ds.Persons.get($cancelID)=Null); "person "+String($cancelID)+" not stored")
+
+// tidy up the member the test created
+var $dropStatus : Object
+$dropStatus:=ds.Persons.get($draftID).drop()
+Test_report($report; "new member cleanup"; ($dropStatus.success); String($dropStatus.statusText))
+
 // ---- member search ---------------------------------------------------------
 var $found : Object
 $found:={search: "板橋"}
